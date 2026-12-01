@@ -34,6 +34,13 @@ Regulatory Disclosure links to `/regulatory-disclosures`; other unpublished lega
 
 ## Regulatory Disclosures
 
+Original PNG uploads are preserved losslessly by `src/extensions/upload/strapi-server.ts`.
+Strapi's size optimisation previously quantised PNG logos at quality 80, changing
+their pixels. JPEG optimisation and generated thumbnails/responsive formats remain
+available. Existing uploaded files are not rewritten; re-upload an original PNG
+to replace a previously processed logo. After compiling, run
+`node scripts/verify-png-upload.cjs` to check the extension.
+
 Content Manager > Regulatory Disclosures controls the page title, fund rows,
 registered office, grievance copy, investor/compliance contacts, SCORES details,
 helpline numbers and SMART ODR escalation steps. Save and Publish to update the
