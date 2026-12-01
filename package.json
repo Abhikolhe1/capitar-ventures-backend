@@ -25,7 +25,9 @@
     "seed:blog": "node scripts/seed-blog.cjs",
     "test:blog": "node scripts/verify-blog.cjs",
     "test:newsletter": "node scripts/verify-newsletter.cjs",
-    "sync:homepage-team": "node scripts/sync-homepage-team.cjs"
+    "sync:homepage-team": "node scripts/sync-homepage-team.cjs",
+    "seed:regulatory-disclosures": "node scripts/seed-regulatory-disclosures.cjs",
+    "test:regulatory-disclosures": "node scripts/verify-regulatory-disclosures.cjs"
   },
   "dependencies": {
     "@strapi/database": "5.52.3",

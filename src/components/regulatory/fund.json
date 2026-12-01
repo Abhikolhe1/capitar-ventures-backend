@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_regulatory_funds",
+  "info": {
+    "displayName": "Fund"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "registrationNumber": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "strategy": {
+      "type": "string",
+      "required": true
+    },
+    "scoresId": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

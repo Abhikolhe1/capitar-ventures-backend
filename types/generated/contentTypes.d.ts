@@ -767,6 +767,93 @@ export interface ApiPrivacyPolicyPrivacyPolicy extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiRegulatoryDisclosureRegulatoryDisclosure
+  extends Struct.SingleTypeSchema {
+  collectionName: 'regulatory_disclosure_pages';
+  info: {
+    displayName: 'Regulatory Disclosures';
+    pluralName: 'regulatory-disclosures';
+    singularName: 'regulatory-disclosure';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    complianceContacts: Schema.Attribute.Component<
+      'regulatory.compliance-contact',
+      true
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    complianceDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    complianceHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    escalationHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    escalationSteps: Schema.Attribute.Component<
+      'regulatory.escalation-step',
+      true
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    fundHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    funds: Schema.Attribute.Component<'regulatory.fund', true> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    grievanceDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    grievanceHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    helplineDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    helplinePrimary: Schema.Attribute.String & Schema.Attribute.Required;
+    helplineSecondary: Schema.Attribute.String & Schema.Attribute.Required;
+    investorContacts: Schema.Attribute.Component<
+      'regulatory.investor-contact',
+      true
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    investorHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::regulatory-disclosure.regulatory-disclosure'
+    > &
+      Schema.Attribute.Private;
+    odrDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    odrHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    registeredOffice: Schema.Attribute.Text & Schema.Attribute.Required;
+    registeredOfficeLabel: Schema.Attribute.String & Schema.Attribute.Required;
+    scoresDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    scoresHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    scoresUrl: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiVentureDebtVentureDebt extends Struct.SingleTypeSchema {
   collectionName: 'venture_debt_pages';
   info: {
@@ -1327,6 +1414,7 @@ declare module '@strapi/strapi' {
       'api::newsletter-subscription.newsletter-subscription': ApiNewsletterSubscriptionNewsletterSubscription;
       'api::portfolio.portfolio': ApiPortfolioPortfolio;
       'api::privacy-policy.privacy-policy': ApiPrivacyPolicyPrivacyPolicy;
+      'api::regulatory-disclosure.regulatory-disclosure': ApiRegulatoryDisclosureRegulatoryDisclosure;
       'api::venture-debt.venture-debt': ApiVentureDebtVentureDebt;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

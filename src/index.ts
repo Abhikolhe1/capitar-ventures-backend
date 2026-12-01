@@ -1,3 +1,4 @@
+import { seedRegulatoryDisclosures } from './seed-regulatory-disclosures';
 import type { Core } from '@strapi/strapi';
 import { seedCapitar } from './seed';
 import { seedVentureDebt } from './seed-venture-debt';
@@ -33,5 +34,6 @@ export default {
     await seedAboutUs(strapi);
     await seedBlog(strapi);
     await seedPrivacyPolicy(strapi);
+    await seedRegulatoryDisclosures(strapi);
   },
 };

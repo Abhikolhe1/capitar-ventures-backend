@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_regulatory_compliance_contacts",
+  "info": {
+    "displayName": "Compliance Contact"
+  },
+  "attributes": {
+    "service": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    }
+  }
+}

@@ -30,7 +30,28 @@ Global > Footer contains `registrationLabel` and `registrationDetails` (one line
 registration). The initial three lines are copied verbatim from Figma, including
 `INR/AIF2/22-23/1134`. They are editorial content, not independently verified registrations.
 Global > Footer > Legal Links contains the enabled Privacy link to `/privacy-policy`.
-Other unpublished legal pages remain hidden on the frontend.
+Regulatory Disclosure links to `/regulatory-disclosures`; other unpublished legal pages remain inactive.
+
+## Regulatory Disclosures
+
+Content Manager > Regulatory Disclosures controls the page title, fund rows,
+registered office, grievance copy, investor/compliance contacts, SCORES details,
+helpline numbers and SMART ODR escalation steps. Save and Publish to update the
+website. This page uses the Privacy Policy layout without an illustration; its
+schema has no media field. Table column labels are supplied by the frontend.
+
+`GET /api/regulatory-disclosure` returns only the published document with its
+four repeatable components populated. Public create/update/delete routes are
+disabled. Both `/regulatory-disclosures` and `/regulatory-disclosure` open the
+frontend page; the canonical URL and footer link use the plural route.
+
+For initial local setup, run `npm run seed:regulatory-disclosures`, then
+`npm run test:regulatory-disclosures` with the local CMS running. The seed copies
+the supplied text from the adjacent frontend's `src/content/regulatory-disclosures.json`
+only when neither a draft nor a published document exists. Reruns preserve CMS
+edits and never publish an existing draft. Production bootstrap can explicitly
+opt in with `CAPITAR_SEED_REGULATORY_DISCLOSURES=true`; normal starts do not seed.
+No Global drafts or other legal documents are published by this seed.
 
 For initial local setup, run `npm run seed:privacy-policy`. It imports the adjacent
 frontend's Figma content and illustration only when no privacy document exists,

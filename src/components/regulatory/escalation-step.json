@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_regulatory_escalation_steps",
+  "info": {
+    "displayName": "Escalation Step"
+  },
+  "attributes": {
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

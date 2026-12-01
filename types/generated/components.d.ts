@@ -625,6 +625,54 @@ export interface PrivacySection extends Struct.ComponentSchema {
   };
 }
 
+export interface RegulatoryComplianceContact extends Struct.ComponentSchema {
+  collectionName: 'components_regulatory_compliance_contacts';
+  info: {
+    displayName: 'Compliance Contact';
+  };
+  attributes: {
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    service: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface RegulatoryEscalationStep extends Struct.ComponentSchema {
+  collectionName: 'components_regulatory_escalation_steps';
+  info: {
+    displayName: 'Escalation Step';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface RegulatoryFund extends Struct.ComponentSchema {
+  collectionName: 'components_regulatory_funds';
+  info: {
+    displayName: 'Fund';
+  };
+  attributes: {
+    category: Schema.Attribute.String & Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    registrationNumber: Schema.Attribute.String & Schema.Attribute.Required;
+    scoresId: Schema.Attribute.String & Schema.Attribute.Required;
+    strategy: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface RegulatoryInvestorContact extends Struct.ComponentSchema {
+  collectionName: 'components_regulatory_investor_contacts';
+  info: {
+    displayName: 'Investor Contact';
+  };
+  attributes: {
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    service: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedClientLogo extends Struct.ComponentSchema {
   collectionName: 'components_shared_client_logos';
   info: {
@@ -920,6 +968,10 @@ declare module '@strapi/strapi' {
       'portfolio.founder': PortfolioFounder;
       'portfolio.hero': PortfolioHero;
       'privacy.section': PrivacySection;
+      'regulatory.compliance-contact': RegulatoryComplianceContact;
+      'regulatory.escalation-step': RegulatoryEscalationStep;
+      'regulatory.fund': RegulatoryFund;
+      'regulatory.investor-contact': RegulatoryInvestorContact;
       'shared.client-logo': SharedClientLogo;
       'shared.footer': SharedFooter;
       'shared.footer-shortcut': SharedFooterShortcut;

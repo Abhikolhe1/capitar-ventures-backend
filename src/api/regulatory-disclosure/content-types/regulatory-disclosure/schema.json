@@ -1,0 +1,114 @@
+{
+  "kind": "singleType",
+  "collectionName": "regulatory_disclosure_pages",
+  "info": {
+    "singularName": "regulatory-disclosure",
+    "pluralName": "regulatory-disclosures",
+    "displayName": "Regulatory Disclosures"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "fundHeading": {
+      "type": "string",
+      "required": true
+    },
+    "funds": {
+      "type": "component",
+      "component": "regulatory.fund",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "registeredOfficeLabel": {
+      "type": "string",
+      "required": true
+    },
+    "registeredOffice": {
+      "type": "text",
+      "required": true
+    },
+    "grievanceHeading": {
+      "type": "string",
+      "required": true
+    },
+    "grievanceDescription": {
+      "type": "text",
+      "required": true
+    },
+    "investorHeading": {
+      "type": "string",
+      "required": true
+    },
+    "investorContacts": {
+      "type": "component",
+      "component": "regulatory.investor-contact",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "complianceHeading": {
+      "type": "string",
+      "required": true
+    },
+    "complianceDescription": {
+      "type": "text",
+      "required": true
+    },
+    "complianceContacts": {
+      "type": "component",
+      "component": "regulatory.compliance-contact",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "scoresHeading": {
+      "type": "string",
+      "required": true
+    },
+    "scoresDescription": {
+      "type": "text",
+      "required": true
+    },
+    "scoresUrl": {
+      "type": "string",
+      "required": true
+    },
+    "helplineDescription": {
+      "type": "text",
+      "required": true
+    },
+    "helplinePrimary": {
+      "type": "string",
+      "required": true
+    },
+    "helplineSecondary": {
+      "type": "string",
+      "required": true
+    },
+    "odrHeading": {
+      "type": "string",
+      "required": true
+    },
+    "odrDescription": {
+      "type": "text",
+      "required": true
+    },
+    "escalationHeading": {
+      "type": "string",
+      "required": true
+    },
+    "escalationSteps": {
+      "type": "component",
+      "component": "regulatory.escalation-step",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}
