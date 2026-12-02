@@ -244,6 +244,17 @@ export interface CaseStudySection extends Struct.ComponentSchema {
   };
 }
 
+export interface DisclaimerSection extends Struct.ComponentSchema {
+  collectionName: 'components_disclaimer_sections';
+  info: {
+    displayName: 'Disclaimer section';
+  };
+  attributes: {
+    body: Schema.Attribute.Text & Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface HomepageCapitalBenefit extends Struct.ComponentSchema {
   collectionName: 'components_homepage_capital_benefits';
   info: {
@@ -946,6 +957,7 @@ declare module '@strapi/strapi' {
       'case-study.metric': CaseStudyMetric;
       'case-study.quote': CaseStudyQuote;
       'case-study.section': CaseStudySection;
+      'disclaimer.section': DisclaimerSection;
       'homepage.capital-benefit': HomepageCapitalBenefit;
       'homepage.capital-efficiency': HomepageCapitalEfficiency;
       'homepage.capitar-difference': HomepageCapitarDifference;

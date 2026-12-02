@@ -1,3 +1,4 @@
+import { seedDisclaimer } from './seed-disclaimer';
 import { seedRegulatoryDisclosures } from './seed-regulatory-disclosures';
 import type { Core } from '@strapi/strapi';
 import { seedCapitar } from './seed';
@@ -35,5 +36,6 @@ export default {
     await seedBlog(strapi);
     await seedPrivacyPolicy(strapi);
     await seedRegulatoryDisclosures(strapi);
+    await seedDisclaimer(strapi);
   },
 };

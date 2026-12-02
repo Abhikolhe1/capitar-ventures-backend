@@ -82,3 +82,21 @@ To check navigation, save and publish, use an isolated local database with a tem
 admin account and run `node scripts/verify-admin-navigation.cjs` with `CMS_TEST_URL`,
 `CMS_TEST_EMAIL` and `CMS_TEST_PASSWORD`. This uses Chrome/Playwright from the adjacent
 frontend checkout. The test refuses remote hosts because it edits and publishes a QA title.
+
+## Disclaimer
+
+Content Manager > Single Types > Disclaimer controls the title, last-updated date,
+introduction and ordered sections (heading and body). Separate body paragraphs
+with a blank line. Save and Publish to update `/disclaimer`. The page shares the
+legal-page layout and has no illustration or media fields. Email addresses in the
+copy and the Regulatory Disclosures page reference become clickable links.
+
+`GET /api/disclaimer` always returns the published document with sections populated;
+public write routes are disabled. The footer exposes the new page even with older
+Global content. Existing unpublished Global changes are not published by the seed.
+
+For initial local setup, run `npm run seed:disclaimer`, then `npm run test:disclaimer`
+with the CMS running. Seeding copies the supplied frontend `src/content/disclaimer.json`
+only when no draft or published Disclaimer exists. Reruns preserve CMS edits and
+never publish existing drafts. Production initialization can explicitly opt in
+with `CAPITAR_SEED_DISCLAIMER=true`; leave it disabled for routine starts.

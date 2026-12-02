@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_disclaimer_sections",
+  "info": {
+    "displayName": "Disclaimer section"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
