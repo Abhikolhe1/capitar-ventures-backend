@@ -1,0 +1,33 @@
+{
+  "kind": "singleType",
+  "collectionName": "accessibility_pages",
+  "info": {
+    "singularName": "accessibility",
+    "pluralName": "accessibilities",
+    "displayName": "Accessibility Statement"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "lastUpdated": {
+      "type": "date",
+      "required": true
+    },
+    "introduction": {
+      "type": "text",
+      "required": true
+    },
+    "sections": {
+      "type": "component",
+      "component": "accessibility.section",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}

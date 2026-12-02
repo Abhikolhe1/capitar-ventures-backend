@@ -1,3 +1,4 @@
+import { seedAccessibility } from './seed-accessibility';
 import { seedDisclaimer } from './seed-disclaimer';
 import { seedRegulatoryDisclosures } from './seed-regulatory-disclosures';
 import type { Core } from '@strapi/strapi';
@@ -37,5 +38,6 @@ export default {
     await seedPrivacyPolicy(strapi);
     await seedRegulatoryDisclosures(strapi);
     await seedDisclaimer(strapi);
+    await seedAccessibility(strapi);
   },
 };

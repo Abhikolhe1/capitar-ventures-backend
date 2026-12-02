@@ -100,3 +100,21 @@ with the CMS running. Seeding copies the supplied frontend `src/content/disclaim
 only when no draft or published Disclaimer exists. Reruns preserve CMS edits and
 never publish existing drafts. Production initialization can explicitly opt in
 with `CAPITAR_SEED_DISCLAIMER=true`; leave it disabled for routine starts.
+
+## Accessibility Statement
+
+Content Manager > Single Types > Accessibility Statement controls the title,
+last-updated date, introduction and ordered sections. Each section has a heading
+and a rich-text editor for paragraphs, lists, bold/emphasized text and links.
+Use mailto: links for email and tel: links for phone numbers. Save and Publish to
+update `/accessibility`. This page shares the legal-page typography without an
+illustration or media fields. The footer link and sitemap use `/accessibility`.
+
+`GET /api/accessibility` always returns published content with sections populated;
+public write routes are disabled. Run `npm run seed:accessibility` for initial
+local setup and `npm run test:accessibility` with the local CMS running. The seed
+copies `src/content/accessibility.json` from the adjacent frontend only when no
+Accessibility draft or published document exists; reruns preserve editorial edits
+and never publish existing drafts. Production initialization explicitly opts in
+with `CAPITAR_SEED_ACCESSIBILITY=true`; routine starts should leave it disabled.
+No Global changes or unrelated pages are published by this seed.

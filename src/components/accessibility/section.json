@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_accessibility_sections",
+  "info": {
+    "displayName": "Accessibility section"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "blocks": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

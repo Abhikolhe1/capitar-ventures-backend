@@ -133,6 +133,17 @@ export interface AboutQuote extends Struct.ComponentSchema {
   };
 }
 
+export interface AccessibilitySection extends Struct.ComponentSchema {
+  collectionName: 'components_accessibility_sections';
+  info: {
+    displayName: 'Accessibility section';
+  };
+  attributes: {
+    blocks: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface BlogCategory extends Struct.ComponentSchema {
   collectionName: 'components_blog_categories';
   info: {
@@ -949,6 +960,7 @@ declare module '@strapi/strapi' {
       'about.people': AboutPeople;
       'about.principle': AboutPrinciple;
       'about.quote': AboutQuote;
+      'accessibility.section': AccessibilitySection;
       'blog.category': BlogCategory;
       'blog.featured': BlogFeatured;
       'blog.hero': BlogHero;

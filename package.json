@@ -29,7 +29,9 @@
     "seed:regulatory-disclosures": "node scripts/seed-regulatory-disclosures.cjs",
     "test:regulatory-disclosures": "node scripts/verify-regulatory-disclosures.cjs",
     "seed:disclaimer": "node scripts/seed-disclaimer.cjs",
-    "test:disclaimer": "node scripts/verify-disclaimer.cjs"
+    "test:disclaimer": "node scripts/verify-disclaimer.cjs",
+    "seed:accessibility": "node scripts/seed-accessibility.cjs",
+    "test:accessibility": "node scripts/verify-accessibility.cjs"
   },
   "dependencies": {
     "@strapi/database": "5.52.3",
